@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synus: Real-Time Node-Based Live-Coding Environment · Nico Anderberg</title>
+<meta name="description" content="Synus: a browser-based, node-based live-coding environment for real-time graphics, built on a custom WebGL2 core.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:ital,wght@0,400..700;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<nav class="nav" aria-label="Sections">
+  <a href="index.html" class="mark">Nico</a>
+  <a href="index.html#portfolio" class="current">Portfolio</a>
+  <a href="index.html#experience">Experience</a>
+  <a href="index.html#contact">Contact</a>
+</nav>
+
+<header class="phero phero--center" style="min-height:44svh">
+  <img src="assets/synus-hero.jpg" alt="Synus running: a code editor beside a live, animated real-time graphics render">
+  <div class="phero__inner wrap">
+    <a class="back" href="index.html#portfolio">← Portfolio</a>
+    <span class="phero__num">03 / Synus <span class="spark spark--inline spark--yellow in" style="width:26px;height:26px"><svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 0 C14 7 16 12 21 14 C16 16 14 21 14 28 C14 21 12 16 7 14 C12 12 14 7 14 0 Z"/></svg></span></span>
+    <h1>A Live-Coding Environment Where the Code Is the Patch</h1>
+    <p class="phero__meta">Personal software project, in active development. Architecture, WebGL2 rendering core, editor tooling, and standard library.</p>
+  </div>
+</header>
+
+<div class="wrap" style="padding-top:28px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between">
+  <ul class="chips" style="margin:0">
+    <li class="c-blue">JavaScript</li>
+    <li class="c-red">WebGL2 / GLSL</li>
+    <li class="c-green">Real-time graphics</li>
+    <li class="c-yellow">Tooling</li>
+  </ul>
+  <a class="cta-link" href="https://nicowashere.github.io/SYNUS/" target="_blank" rel="noopener">Launch Synus →</a>
+</div>
+
+<!-- PURPOSE -->
+<section class="story">
+  <div class="wrap">
+    <div class="story-head">
+      <span class="story__label">Purpose</span>
+      <h2>A Node-Based Live-Coding Tool</h2>
+    </div>
+    <div class="story-split">
+      <div class="story__body rise">
+        <ul>
+          <li><b>The usual tradeoff:</b> raw shader code with no visual patching, or visual patching with no code underneath.</li>
+          <li><b>One node shape:</b> every Synus node has the same shape, an input list and a code function. Which engine it uses (GLSL, Canvas2D, a built-in effect) is just whatever that function happens to call, not a type picked from a menu.</li>
+          <li><b>One file:</b> the whole project lives as one text file, edited directly, re-running on every change while each node's GPU state survives across edits by node id.</li>
+        </ul>
+      </div>
+      <div class="gallery">
+        <div class="shot shot--6">
+          <video autoplay loop muted playsinline aria-label="Synus code editor beside its live render, a rainbow trailing shape compounding in real time as the code is edited">
+            <source src="assets/synus-purpose-demo.webm" type="video/webm">
+            <source src="assets/synus-purpose-demo.mp4" type="video/mp4">
+          </video>
+          <p class="cap">Live: editing the node graph while it runs, the render updating on every change.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IDEATION -->
+<section class="story">
+  <div class="wrap">
+    <div class="story-head">
+      <span class="story__label">Ideation</span>
+      <h2>A Node Is a Function.</h2>
+    </div>
+    <div class="story-split">
+      <div class="story__body rise">
+        <ul>
+          <li><b>Shape:</b> a node's <code>in</code> field is wiring metadata for execution order; its <code>code(inputs, state, t)</code> runs every tick, its return value is the output. No separate output declaration, since output usually depends on values only known that tick.</li>
+          <li><b>Interop:</b> any object exposing a <code>.texture</code>, a GLSL pass, a canvas, an effect result, can be handed straight to another node or bound as a shader uniform.</li>
+          <li><b>Starting point:</b> an <code>explode()</code> helper returns known-good source for a given node type, so a new node starts from something that already runs, not a blank line.</li>
+        </ul>
+      </div>
+      <div class="nodemap rise">
+        <div class="nodemap__node"><b>square1</b><span>plain JS, draws a square</span></div>
+        <div class="nodemap__arrow">↓</div>
+        <div class="nodemap__node"><b>rainbow1</b><span>GLSL, colors it with a moving hue</span></div>
+        <div class="nodemap__arrow">↓</div>
+        <div class="nodemap__node"><b>transform1</b><span>rotation + scale</span></div>
+        <div class="nodemap__arrow">↓</div>
+        <div class="nodemap__node"><b>comp</b><span>compositor</span></div>
+        <div class="nodemap__loop">⇄ feeds back with delay</div>
+        <div class="nodemap__node"><b>delay</b><span>holds last frame, feeds it back into comp</span></div>
+        <div class="nodemap__arrow">↓</div>
+        <div class="nodemap__node"><b>null1 → render1</b><span>pass-through, then composited to screen</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DESIGN CHALLENGES -->
+<section class="story">
+  <div class="wrap">
+    <div class="story-head">
+      <span class="story__label">Design Challenges</span>
+      <h2>Live Edits Without Leaking the GPU</h2>
+    </div>
+    <div class="story__body rise">
+      <ul>
+        <li><b>Problem:</b> a naive reload rebuilds every node's shader programs and framebuffers on every keystroke, up to sixty times a second while typing, leaking GPU resources each time.</li>
+        <li><b>Fix:</b> <code>useInstances</code>, a call-order-keyed caching primitive, the same mechanism React hooks use for <code>useState</code>: <code>use(SomeClass, ...args)</code> returns the same instance on every subsequent tick.</li>
+        <li><b>Rule:</b> <code>use()</code> calls must stay unconditional and in the same order every tick, or a later call gets handed the wrong instance.</li>
+        <li><b>Isolation:</b> errors inside one node's code are caught individually, so a mistake there doesn't stop the rest of the graph from rendering.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- APPROACH -->
+<section class="story">
+  <div class="wrap">
+    <div class="story-head">
+      <span class="story__label">Approach</span>
+      <h2>A Parametric Standard Library</h2>
+    </div>
+    <div class="story-split">
+      <div class="story__body rise">
+        <ul>
+          <li><b>Pattern:</b> built-in effects aren't a special kind of object, each is an ordinary class generated from a table pairing a shader source with an argument-to-uniform mapping. Change the table, get a new effect, no new plumbing.</li>
+          <li><b>Parametric by design:</b> every node's output is a function of its inputs and a small set of exposed variables. Changing those variables changes the final render live, the same way changing a parameter in a CAD feature updates everything downstream of it.</li>
+          <li><b>Library:</b> the same pattern extended to a much larger set, audio input and beat matching, MIDI control, physics via Matter.js, Three.js scene sources, procedural noise and colormaps, delay and feedback.</li>
+          <li><b>Extensibility was the point:</b> since a node is just a function, any JS library becomes a node the moment something wraps its output as a texture, a canvas, or a uniform. Matter.js and Three.js are proof of that, not special cases, the goal from the start was that if you can code it, you can wire it in.</li>
+          <li><b>Preview:</b> per-node live preview uses a small hand-written source scanner, not the editor's own parse tree, so a preview widget can sit right after each node's closing brace without ever interfering with typing.</li>
+        </ul>
+      </div>
+      <div class="gallery">
+        <div class="shot shot--6">
+          <video autoplay loop muted playsinline aria-label="A GLSL-rendered SYNUS title patch, built from a mix of objects from hydra video synth, html, and SYNUS">
+            <source src="assets/synus-approach-demo.webm" type="video/webm">
+            <source src="assets/synus-approach-demo.mp4" type="video/mp4">
+          </video>
+          <p class="cap">Another SYNUS patch using a mix of objects from hydra video synth, html, and SYNUS.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTING -->
+<section class="story">
+  <div class="wrap">
+    <div class="story-head">
+      <span class="story__label">Testing</span>
+      <h2>Verified by Build and by Use</h2>
+    </div>
+    <div class="story__body rise">
+      <ul>
+        <li><b>Build:</b> verified primarily through a clean production build, every module resolving with no bundler errors.</li>
+        <li><b>Live check:</b> each new effect or library class is wired into a running graph and confirmed in its own live preview before anything else depends on it.</li>
+        <li><b>Coverage:</b> nine built-in shader effects (rotation, scale, flip, translation, channel mixing, brightness, contrast, saturation, hue shift), plus the audio, MIDI, physics, and Three.js integrations.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="story">
+  <div class="wrap">
+    <div class="story-head">
+      <span class="story__label">Results</span>
+      <h2>Running Today, Controls Next.</h2>
+    </div>
+    <div class="story__body rise">
+      <ul>
+        <li><b>Now:</b> the hero image above is the starter graph running, a plain-JS node drawing a square, a GLSL node coloring it with a moving rainbow hue, a transform node chaining rotation and scale, a render node compositing to screen, all editable in place.</li>
+        <li><b>Next:</b> interactive control nodes (buttons and sliders as native HTML inputs), a detachable render window for a second display, and real file save/load so a project persists on disk, not just in the open editor session.</li>
+      </ul>
+      <p style="margin-top:14px;max-width:640px">One use for it that has nothing to do with the résumé line: I run Synus live as a VJ tool, editing the node graph in real time and projecting the output. It's a fun excuse to keep the standard library growing, since every new effect I add to make a project look better also shows up on screen that weekend.</p>
+    </div>
+  </div>
+</section>
+
+<nav class="proj-nav wrap">
+  <a href="flume.html">← Portable Flume</a>
+  <a href="index.html#portfolio">All projects</a>
+</nav>
+
+<!-- ───────────── FOOTER ───────────── -->
+<footer id="contact" class="footer">
+  <div class="wrap">
+    <h2>Get in touch. <span class="spark spark--inline spark--red in" style="width:0.5em;height:0.5em"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 0 C14 7 16 12 21 14 C16 16 14 21 14 28 C14 21 12 16 7 14 C12 12 14 7 14 0 Z"/></svg></span></h2>
+    <ul class="links">
+      <li><a href="mailto:anderbergnico@gmail.com">anderbergnico@gmail.com</a></li>
+      <li><a href="https://github.com/NicoWasHere">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/anderbergnico/" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="assets/Nico_Anderberg_Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a></li>
+    </ul>
+    <p class="footer__fine">Nico Anderberg · Greater Boston, MA</p>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,482 @@
+/* ─────────────────────────────────────────────
+   TOKENS
+   ───────────────────────────────────────────── */
+:root{
+  --paper:#FCFBF7;
+  --paper-2:#F2F0E8;
+  --ink:#16191D;
+  --ink-soft:#5A626C;
+  --red:#E03A21;      /* signature: annotation layer */
+  --blue:#1B4FD8;
+  --green:#0F8A63;
+  --yellow:#F5C518;
+
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --body:"Instrument Sans",system-ui,sans-serif;
+  --mono:"Space Mono",ui-monospace,monospace;
+
+  --gutter:clamp(20px,5vw,72px);
+  --maxw:1320px;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--body);font-size:17px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+
+.wrap{max-width:var(--maxw);margin:0 auto;padding-inline:var(--gutter);position:relative}
+.wrap--narrow{max-width:860px}
+
+.tag{
+  font-family:var(--mono);font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink-soft);
+}
+
+/* ─────────────────────────────────────────────
+   NAV
+   ───────────────────────────────────────────── */
+.nav{
+  position:fixed;top:14px;left:50%;transform:translateX(-50%);
+  z-index:60;display:flex;gap:4px;align-items:center;
+  padding:5px;border-radius:999px;
+  background:rgba(252,251,247,.78);backdrop-filter:blur(14px);
+  border:1px solid rgba(22,25,29,.10);
+  box-shadow:0 6px 24px rgba(22,25,29,.10);
+}
+.nav a{
+  font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+  text-decoration:none;padding:8px 13px;border-radius:999px;color:var(--ink);
+  transition:background .18s,color .18s;
+}
+.nav a:hover,.nav a:focus-visible{background:var(--ink);color:var(--paper)}
+.nav a.mark{background:var(--red);color:#fff}
+.nav a.current{background:rgba(22,25,29,.10)}
+
+/* ─────────────────────────────────────────────
+   HERO — clouds + name
+   ───────────────────────────────────────────── */
+.hero{
+  position:relative;min-height:100svh;display:flex;flex-direction:column;
+  justify-content:flex-end;overflow:hidden;
+}
+.hero__bg{position:absolute;inset:0;z-index:0}
+.hero__bg img{width:100%;height:100%;object-fit:cover}
+.hero__bg::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(20,45,90,.20) 0%,rgba(20,45,90,0) 34%,rgba(252,251,247,.10) 74%,var(--paper) 100%);
+}
+/* width:100% matters here: .hero__inner is the lone flex item inside .hero
+   (display:flex;flex-direction:column), so its auto-centering margins
+   override stretch and it falls back to shrink-to-fit sizing. A
+   shrink-to-fit box sizes itself off its *wrapping* flex child's
+   max-content contribution — and a flex-wrap:wrap row's max-content
+   contribution is just its single largest item (since anything else is
+   free to wrap to its own line). That meant hero__inner was sizing itself
+   to fit h1 ALONE, leaving zero spare width for the star, which is what
+   caused the star to collide with "Anderberg" instead of sitting beside
+   it. Forcing hero__inner to fill its available width (rather than
+   shrink-to-fit) gives the row real room to lay out h1 + gap + star. */
+/* left-aligned, but shifted inward from the edge rather than pinned to the
+   standard gutter — padding-left (longhand) overrides just that side of
+   .wrap's padding-inline shorthand, right side stays at the normal gutter */
+.hero__inner{position:relative;z-index:2;width:100%;padding-bottom:clamp(40px,7vw,86px);padding-left:clamp(var(--gutter),25vw,250px)}
+.hero__title-row{display:flex;align-items:center;flex-wrap:wrap;gap:clamp(10px,2.4vw,32px)}
+.hero h1{
+  flex:0 1 auto;min-width:0;overflow-wrap:anywhere;
+  font-family:var(--display);
+  font-size:clamp(52px,10.8vw,150px);
+  font-variation-settings:"wdth" 88,"opsz" 96;
+  font-weight:700;line-height:.86;letter-spacing:-.035em;
+  margin:0 0 22px;color:#fff;
+  text-shadow:0 2px 40px rgba(20,45,90,.28);
+}
+.hero__sub{
+  display:flex;flex-wrap:wrap;gap:10px 26px;align-items:baseline;
+  max-width:760px;color:#fff;
+}
+.hero__sub p{
+  margin:0;font-size:clamp(20px,2.6vw,29px);line-height:1.45;
+  color:var(--ink);
+  font-size: 35px;
+  font-style: italic;
+  /* text-shadow:0 1px 3px rgba(0,0,0,.75), 0 4px 22px rgba(0,0,0,.6); */
+}
+.hero__scroll{
+  position:absolute;right:var(--gutter);bottom:clamp(40px,7vw,86px);z-index:3;
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+}
+.hero__scroll .tag{color:rgba(255,255,255,.85)}
+
+/* smaller project-page hero */
+.phero{position:relative;min-height:62svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.phero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.phero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,20,20,.18) 0%,rgba(20,20,20,0) 40%,rgba(20,20,20,.55) 100%);z-index:1}
+.phero__inner{position:relative;z-index:2;padding-block:clamp(28px,5vw,54px)}
+.phero .back{display:inline-flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.9;margin-bottom:18px}
+.phero .back:hover{opacity:1}
+.phero__num{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:#FCA394;display:block;margin-bottom:10px;text-transform:uppercase}
+.phero h1{font-family:var(--display);font-weight:700;font-variation-settings:"wdth" 90,"opsz" 90;font-size:clamp(38px,7vw,92px);line-height:.94;letter-spacing:-.03em;margin:0 0 16px;color:#fff;max-width:16ch}
+.phero__meta{color:rgba(255,255,255,.88);font-size:clamp(15px,1.6vw,18px);max-width:56ch;margin:0}
+
+/* centered variant of the project hero, for a punchier one-line headline.
+   Text can land anywhere over the image at this size, not just the bottom
+   third, so it needs a uniform dark scrim rather than the bottom-only
+   gradient — otherwise a busy/bright photo behind the headline (e.g. the
+   Synus render) makes the white text unreadable. */
+.phero--center .phero__inner{display:flex;flex-direction:column;align-items:center;text-align:center}
+.phero--center .phero h1{max-width:20ch;text-shadow:0 2px 28px rgba(0,0,0,.55)}
+.phero--center .phero__meta{max-width:52ch}
+.phero--center::after{background:linear-gradient(180deg,rgba(8,10,14,.42) 0%,rgba(8,10,14,.5) 60%,rgba(8,10,14,.62) 100%)}
+
+/* ─────────────────────────────────────────────
+   ANNOTATION LAYER — hand-drawn arrows
+   ───────────────────────────────────────────── */
+.anno{position:absolute;pointer-events:none;z-index:5;overflow:visible}
+/* invisible marker for the manual-arrow system (see site.js): drop one of
+   these inline wherever you want an arrow to start or end, give it an id,
+   then reference that id from an .anno-link — no coordinates to guess. */
+.pin{display:inline-block;width:0;height:0;overflow:hidden;vertical-align:middle}
+.anno-link{display:none}
+.anno path,.anno ellipse,.anno line{
+  fill:none;stroke:var(--red);stroke-width:2.4;
+  stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:var(--len,900);stroke-dashoffset:var(--len,900);
+  transition:stroke-dashoffset 1.15s cubic-bezier(.22,.7,.3,1);
+}
+.anno.in path,.anno.in ellipse,.anno.in line{stroke-dashoffset:0}
+.anno path:nth-child(2){transition-delay:.5s}
+.anno .note{
+  font-family:var(--mono);font-size:12px;fill:var(--red);
+  stroke:none;stroke-dasharray:none;stroke-dashoffset:0;
+  opacity:0;transition:opacity .5s .75s;
+}
+.anno.in .note{opacity:1}
+
+/* small hand-drawn star / sparkle accents */
+.spark{position:absolute;pointer-events:none;z-index:4;opacity:0;transform:scale(.6) rotate(-8deg);transition:opacity .6s ease, transform .6s cubic-bezier(.22,1.4,.4,1)}
+.spark.in{opacity:1;transform:scale(1) rotate(0deg)}
+.spark svg{display:block;width:100%;height:100%}
+.spark--red path{fill:var(--red)}
+.spark--blue path{fill:var(--blue)}
+.spark--yellow path{fill:var(--yellow)}
+.spark--green path{fill:var(--green)}
+/* the big hero title-row star: must come after the generic .spark rule
+   above (same specificity, so cascade order decides) — otherwise .spark's
+   position:absolute/opacity:0 silently wins and the star gets yanked out
+   of the flex row entirely, landing at its "auto" static position, which
+   in a flex context lines its left edge up with the row's first item
+   (h1) instead of sitting beside it. That was the actual cause of the
+   star overlapping "Anderberg", not a sizing issue. */
+.spark--hero{
+  position:static;display:block;opacity:1;transform:none;flex:0 0 auto;
+  width:clamp(70px,16vw,220px);height:clamp(70px,16vw,220px);
+}
+.spark--hero svg{width:100%;height:100%;display:block}
+
+/* ─────────────────────────────────────────────
+   SECTION SHELL
+   ───────────────────────────────────────────── */
+section{position:relative}
+.band{padding-block:clamp(72px,10vw,140px);position:relative}
+.band--tint{background:var(--paper-2)}
+.band--wash-blue{background:radial-gradient(ellipse 60% 80% at 12% 0%,rgba(27,79,216,.07),transparent 60%),radial-gradient(ellipse 50% 60% at 100% 100%,rgba(224,58,33,.05),transparent 60%)}
+.band--wash-yellow{background:radial-gradient(ellipse 55% 70% at 92% 8%,rgba(245,197,24,.10),transparent 60%),radial-gradient(ellipse 45% 60% at 4% 92%,rgba(15,138,99,.06),transparent 60%)}
+.eyebrow{
+  display:flex;align-items:center;gap:12px;margin-bottom:26px;
+}
+.eyebrow::after{content:"";flex:1;height:1px;background:rgba(22,25,29,.16)}
+
+h2.big{
+  font-family:var(--display);font-weight:700;
+  font-variation-settings:"wdth" 90,"opsz" 72;
+  font-size:clamp(34px,6vw,76px);line-height:.96;letter-spacing:-.03em;
+  margin:0 0 26px;max-width:17ch;
+}
+.lede{font-size:clamp(19px,2.3vw,26px);line-height:1.42;max-width:48ch;margin:0 0 18px}
+.body-col{max-width:60ch;color:var(--ink-soft);font-size:17px}
+.body-col p{margin:0 0 15px}
+
+/* bold section-title treatment (used over the portfolio grid) */
+.section-title{position:relative;padding-bottom:22px;margin-bottom:6px}
+.section-title::after{content:"";position:absolute;left:0;bottom:0;width:72px;height:6px;background:var(--red);border-radius:3px}
+.section-title h2.big{margin-bottom:0}
+
+/* title highlight: colored marker-style block behind a heading (titles only,
+   never body text). No default color — pick a variant per section so
+   highlights read as intentional accents, not one flat gray box repeated
+   everywhere. */
+mark.hl{
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+  color:inherit;padding:.06em .16em;border-radius:3px;
+}
+mark.hl.hl--red{background:rgba(224,58,33,.15)}
+mark.hl.hl--blue{background:rgba(27,79,216,.14)}
+mark.hl.hl--green{background:rgba(15,138,99,.15)}
+mark.hl.hl--yellow{background:rgba(245,197,24,.32)}
+.u-line{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:3px}
+
+/* small outlined decorative shape (dashed circle/square accents) */
+.shape{position:absolute;pointer-events:none;opacity:0;transition:opacity .6s ease, transform .6s cubic-bezier(.22,1.4,.4,1);transform:scale(.7) rotate(-6deg)}
+.shape.in{opacity:1;transform:scale(1) rotate(0deg)}
+.shape--circle{border:2px dashed var(--blue);border-radius:50%;opacity:.32!important}
+.shape--square{border:2px dashed var(--yellow);opacity:.32!important;transform:none!important;transition:none}
+
+/* spark placed in normal text flow, next to a title/eyebrow — avoids all absolute-position drift */
+.spark--inline{position:static;display:inline-flex;vertical-align:middle;margin-left:10px;opacity:1;transform:none;top:auto;left:auto;right:auto}
+
+/* ─────────────────────────────────────────────
+   EXPERIENCE (homepage)
+   ───────────────────────────────────────────── */
+.xp-role{border-top:1px solid rgba(22,25,29,.16);padding-block:clamp(30px,4vw,44px)}
+.xp-role:last-child{border-bottom:1px solid rgba(22,25,29,.16)}
+.xp-role__head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;align-items:baseline;margin-bottom:14px}
+.xp-role__title{font-family:var(--display);font-weight:700;font-variation-settings:"wdth" 90;font-size:clamp(21px,2.4vw,28px);margin:0}
+.xp-role__org{color:var(--ink-soft);font-size:15px}
+.xp-role__dates{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--ink-soft);white-space:nowrap}
+.xp-role ul{margin:0;padding-left:20px;color:var(--ink-soft);max-width:74ch}
+.xp-role li{margin-bottom:10px}
+.xp-role li:last-child{margin-bottom:0}
+.xp-role li a{color:var(--ink);text-decoration:underline;text-decoration-color:rgba(224,58,33,.4);text-underline-offset:3px}
+.xp-role li a:hover{text-decoration-color:var(--red)}
+
+.facts{display:flex;flex-direction:column;gap:0;border-top:1px solid rgba(22,25,29,.16)}
+.fact{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:13px 0;border-bottom:1px solid rgba(22,25,29,.10)}
+.fact dt{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);padding-top:3px}
+.fact dd{margin:0;font-size:16px}
+
+/* ─────────────────────────────────────────────
+   PORTFOLIO GRID (homepage teaser cards)
+   ───────────────────────────────────────────── */
+.pf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,34px)}
+.pf-card{display:block;text-decoration:none;color:var(--ink);position:relative}
+.pf-card__frame{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/3.1;background:var(--paper-2);border:1px solid rgba(22,25,29,.12)}
+.pf-card__frame img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.22,.7,.3,1)}
+.pf-card:hover .pf-card__frame img{transform:scale(1.045)}
+.pf-card__dot{position:absolute;top:14px;left:14px;width:10px;height:10px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.25)}
+.pf-card__num{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--red);display:block;margin-top:18px}
+.pf-card__title{font-family:var(--display);font-weight:700;font-variation-settings:"wdth" 90;font-size:clamp(19px,2vw,23px);line-height:1.08;margin:6px 0 8px}
+.pf-card__summary{color:var(--ink-soft);font-size:15px;line-height:1.5;margin:0 0 10px}
+.pf-card__link{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--red);display:inline-flex;align-items:center;gap:6px}
+.pf-card:hover .pf-card__link{text-decoration:underline}
+
+/* ─────────────────────────────────────────────
+   PROJECT STORY PAGES — big title up top, short bulleted body below,
+   images kept modest-sized so a page reads in a short scroll.
+   ───────────────────────────────────────────── */
+.story{padding-block:clamp(34px,5vw,52px);border-top:1px solid rgba(22,25,29,.14)}
+.story:first-of-type{border-top:none}
+.story-head{margin-bottom:20px;max-width:900px}
+.story__label{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);display:block;margin-bottom:10px}
+.story h2{font-family:var(--display);font-weight:700;font-variation-settings:"wdth" 92,"opsz" 84;font-size:clamp(28px,4vw,44px);line-height:1.14;letter-spacing:-.02em;margin:0;max-width:30ch}
+.story__body{max-width:680px;color:var(--ink-soft);font-size:16.5px}
+.story__body p{margin:0 0 14px}
+.story__body strong{color:var(--ink);font-weight:600}
+.story__body ul{list-style:none;margin:0 0 6px;padding:0}
+.story__body li{position:relative;padding-left:24px;margin-bottom:12px}
+.story__body li::before{content:"→";position:absolute;left:0;top:0;color:var(--red);font-family:var(--mono)}
+.story__body li b{color:var(--ink);font-weight:700}
+.story__body .learned{border-left:2px solid var(--yellow);padding-left:16px;color:var(--ink);font-size:15.5px;margin:16px 0}
+
+.figure{margin:22px 0 0;max-width:640px}
+.figure img{border-radius:0;border:1px solid rgba(22,25,29,.12);width:100%}
+.figure figcaption{margin-top:9px;font-family:var(--mono);font-size:11.5px;color:var(--ink-soft);letter-spacing:.02em}
+
+/* two-column section body: text on the left, photos on the right. The
+   title (.story-head) sits above this, full width. */
+.story-split{display:grid;grid-template-columns:1.05fr 1fr;gap:8px 56px;align-items:start;max-width:1180px}
+.story-split .story__body{max-width:none}
+.story-split .gallery{margin:0;max-width:none;grid-template-columns:1fr}
+.story-split .gallery .shot{grid-column:1/-1!important;margin-top:0!important}
+.story-split .gallery .shot + .shot{margin-top:4px}
+@media (max-width:860px){
+  .story-split{grid-template-columns:1fr;gap:24px}
+}
+
+/* ─────────────────────────────────────────────
+   STORY GALLERY — mixed-size image sequence, capped width so photos
+   stay secondary to the titles rather than dominating the page.
+   Only clickable-link images get rounded corners; these are square.
+   Each .shot carries its own aspect-ratio inline so grid row-stretch
+   never force-crops a landscape image into a near-square.
+   ───────────────────────────────────────────── */
+.gallery{position:relative;margin:24px 0 6px;display:grid;grid-template-columns:repeat(12,1fr);gap:18px 20px;align-items:start;max-width:1180px}
+.shot{position:relative;min-width:0}
+.shot img,.shot video{width:100%;height:100%;object-fit:cover;display:block;border:1px solid rgba(22,25,29,.14)}
+.shot .n{font-family:var(--mono);font-size:11px;color:var(--red);display:block;margin-bottom:8px}
+.shot .cap{font-family:var(--mono);font-size:11.5px;color:var(--ink-soft);margin-top:9px;letter-spacing:.02em;line-height:1.4;max-width:40ch}
+.shot--8{grid-column:span 8}
+.shot--7{grid-column:span 7}
+.shot--6{grid-column:span 6}
+.shot--5{grid-column:span 5}
+.shot--4{grid-column:span 4}
+.shot--3{grid-column:span 3}
+.shot--down{margin-top:clamp(20px,4vw,40px)}
+@media (max-width:760px){
+  .gallery{grid-template-columns:1fr;gap:20px}
+  .shot{grid-column:1/-1!important;margin-top:0!important}
+}
+
+/* interactive 3D model block reused on project pages */
+.model-frame{
+  position:relative;border-radius:14px;overflow:hidden;
+  background:var(--paper-2);border:1px solid rgba(22,25,29,.12);
+  aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;
+}
+.model-frame canvas{display:block;width:100%;height:100%}
+/* blends into the page instead of sitting in a separate dark box — the
+   model itself carries the contrast via a darker mesh material */
+.model-frame--dark{background:var(--paper)}
+.model-frame--hero{aspect-ratio:auto;height:min(70vh,680px);border-radius:0;border:none}
+.model-cap{margin-top:10px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.model-cap .tag{color:var(--ink-soft)}
+
+/* simple box-and-arrow flow diagram for a design/decision process */
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;margin:26px 0 6px;max-width:1180px}
+.flow__step{
+  font-family:var(--mono);font-size:12px;letter-spacing:.03em;line-height:1.45;
+  background:var(--paper-2);border:1px solid rgba(22,25,29,.18);border-radius:8px;
+  padding:14px 16px;width:168px;color:var(--ink);
+}
+.flow__step b{display:block;font-family:var(--display);font-weight:700;font-size:14px;text-transform:none;letter-spacing:0;margin-bottom:4px}
+.flow__arrow{display:flex;align-items:center;justify-content:center;color:var(--red);font-size:20px;padding:0 10px;flex:0 0 auto}
+@media (max-width:760px){
+  .flow{flex-direction:column;align-items:stretch}
+  .flow__step{width:auto}
+  .flow__arrow{transform:rotate(90deg);padding:8px 0}
+}
+
+/* photo-driven process diagram: real images in sequence, a short label
+   beside each one, connected by simple inline arrows — replaces abstract
+   text-only flow boxes when the story is really "here's what each stage
+   looked like." */
+.diagram{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px 0;margin:30px 0 6px;max-width:1180px}
+.diagram__step{width:clamp(150px,19vw,224px);flex:0 0 auto}
+.diagram__step .ph{border-radius:0;overflow:hidden;border:1px solid rgba(22,25,29,.16);aspect-ratio:4/3;background:var(--paper-2)}
+.diagram__step img{width:100%;height:100%;object-fit:cover;display:block}
+.diagram__step .cap{margin-top:10px}
+.diagram__step .cap b{display:block;font-family:var(--display);font-weight:700;font-size:16px;color:var(--ink);margin-bottom:3px}
+.diagram__step .cap span{display:block;font-family:var(--mono);font-size:11.5px;color:var(--ink-soft);line-height:1.4}
+.diagram__arrow{flex:0 0 auto;width:34px;display:flex;align-items:center;justify-content:center;color:var(--red);font-size:22px;align-self:center;margin-top:-38px}
+@media (max-width:900px){
+  .diagram{flex-direction:column;align-items:stretch}
+  .diagram__step{width:auto;display:flex;gap:16px;align-items:center}
+  .diagram__step .ph{width:120px;flex:0 0 auto}
+  .diagram__arrow{display:none}
+}
+
+/* compact node-graph diagram — a vertical pipeline of named nodes, with a
+   bidirectional pair called out separately (e.g. a feedback loop). Sits
+   naturally in a .story-split right column. */
+.nodemap{
+  font-family:var(--mono);font-size:12.5px;background:var(--paper-2);
+  border:1px solid rgba(22,25,29,.16);border-radius:8px;padding:18px 22px;
+}
+.nodemap__node{padding:10px 0;color:var(--ink);border-bottom:1px dashed rgba(22,25,29,.14)}
+.nodemap__node:last-child{border-bottom:none}
+.nodemap__node b{font-family:var(--display);font-weight:700;font-size:14.5px;display:block}
+.nodemap__node span{color:var(--ink-soft);font-size:11px;letter-spacing:.02em}
+.nodemap__arrow{text-align:center;color:var(--red);font-size:13px;padding:1px 0}
+.nodemap__loop{
+  display:flex;align-items:center;gap:8px;color:var(--red);
+  font-size:11px;letter-spacing:.04em;text-transform:uppercase;
+  justify-content:center;padding:8px 0;text-align:center;
+}
+
+/* footnote aside box — a <details> element so "also produced during this
+   internship" can expand in place to show the actual renders, no separate
+   page or JS required. Grid lives on the <summary> now (the always-visible
+   row); the marker triangle is stripped so the row still reads like a
+   plain two-column layout, just with a cursor + cue signaling it opens. */
+.footnote{
+  margin-top:14px;padding:18px 20px;border-radius:12px;
+  background:var(--paper-2);border:1px dashed rgba(22,25,29,.22);
+}
+.footnote summary{
+  display:grid;grid-template-columns:88px 1fr;gap:16px;align-items:start;
+  cursor:pointer;list-style:none;
+}
+.footnote summary::-webkit-details-marker{display:none}
+.footnote img{border-radius:0;aspect-ratio:1/1;object-fit:cover}
+.footnote p{margin:0;color:var(--ink-soft);font-size:14.5px;line-height:1.5}
+.footnote .tag{display:block;margin-bottom:6px}
+.footnote__cue{
+  display:inline-block;margin-left:2px;color:var(--red);
+  font-family:var(--mono);font-size:11px;text-transform:uppercase;
+  letter-spacing:.08em;white-space:nowrap;
+}
+.footnote[open] .footnote__cue-closed,
+.footnote:not([open]) .footnote__cue-open{display:none}
+.footnote__gallery{
+  margin-top:16px;padding-top:16px;border-top:1px dashed rgba(22,25,29,.22);
+  display:grid;grid-template-columns:repeat(3,1fr);gap:14px;
+}
+.footnote__gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;display:block}
+.footnote__gallery .cap{margin:7px 0 0;font-size:12.5px;color:var(--ink-soft);line-height:1.4}
+@media (max-width:700px){.footnote__gallery{grid-template-columns:1fr}}
+
+/* live-tool launch link (project pages) */
+.cta-link{
+  display:inline-flex;align-items:center;gap:8px;text-decoration:none;
+  font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;
+  color:#fff;background:var(--red);padding:11px 20px;border-radius:999px;
+  transition:background .18s,transform .18s;
+}
+.cta-link:hover{background:#c22e18;transform:translateY(-1px)}
+
+/* chips (kept from stdlib) */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 22px;padding:0;list-style:none}
+.chips li{
+  font-family:var(--mono);font-size:11px;letter-spacing:.06em;
+  padding:5px 10px;border-radius:999px;border:1px solid currentColor;
+}
+.c-blue{color:var(--blue)} .c-green{color:var(--green)}
+.c-red{color:var(--red)}   .c-yellow{color:#9A7A00}
+
+/* project cross-nav footer (prev/next + back) */
+.proj-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-block:34px;border-top:1px solid rgba(22,25,29,.14)}
+.proj-nav a{text-decoration:none;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);display:inline-flex;align-items:center;gap:8px}
+.proj-nav a:hover{color:var(--red)}
+
+/* ─────────────────────────────────────────────
+   FOOTER
+   ───────────────────────────────────────────── */
+.footer{background:var(--ink);color:var(--paper);padding-block:clamp(60px,9vw,110px);position:relative;overflow:hidden}
+.footer h2{
+  font-family:var(--display);font-weight:700;font-variation-settings:"wdth" 88;
+  font-size:clamp(34px,6vw,76px);line-height:.95;letter-spacing:-.03em;margin:0 0 30px;
+}
+.footer a{color:var(--paper)}
+.links{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:0 0 44px}
+.links a{
+  display:inline-block;text-decoration:none;border:1px solid rgba(252,251,247,.35);
+  border-radius:999px;padding:10px 18px;font-family:var(--mono);font-size:12px;
+  letter-spacing:.08em;transition:background .18s,color .18s,border-color .18s;
+}
+.links a:hover,.links a:focus-visible{background:var(--red);border-color:var(--red);color:#fff}
+.footer__fine{font-family:var(--mono);font-size:11px;color:rgba(252,251,247,.5);letter-spacing:.06em}
+
+/* ─────────────────────────────────────────────
+   REVEAL
+   ───────────────────────────────────────────── */
+.rise{opacity:0;transform:translateY(20px);transition:opacity .7s cubic-bezier(.22,.7,.3,1),transform .7s cubic-bezier(.22,.7,.3,1)}
+.rise.in{opacity:1;transform:none}
+
+:focus-visible{outline:2.5px solid var(--red);outline-offset:3px;border-radius:3px}
+
+@media (max-width:900px){
+  .intro__grid,.pf-grid{grid-template-columns:1fr}
+  .pf-grid{grid-template-columns:1fr}
+  .footnote summary{grid-template-columns:64px 1fr}
+  .nav{max-width:calc(100vw - 24px);overflow-x:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition-duration:.01ms!important}
+  .rise{opacity:1;transform:none}
+  .spark{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}

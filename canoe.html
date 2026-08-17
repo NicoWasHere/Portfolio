@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concrete Canoe Mold Design · Nico Anderberg</title>
+<meta name="description" content="Designing a female mold in SolidWorks and building it from plywood and a tarp liner to cast a competition concrete canoe hull.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:ital,wght@0,400..700;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<nav class="nav" aria-label="Sections">
+  <a href="index.html" class="mark">Nico</a>
+  <a href="index.html#portfolio" class="current">Portfolio</a>
+  <a href="index.html#experience">Experience</a>
+  <a href="index.html#contact">Contact</a>
+</nav>
+
+<header class="phero phero--center" style="min-height:44svh">
+  <img src="assets/canoe-lined.jpg" alt="A female mold for the concrete canoe, plywood station ribs with a tarp liner stretched over them">
+  <div class="phero__inner wrap">
+    <a class="back" href="index.html#portfolio">← Portfolio</a>
+    <span class="phero__num">01 / Concrete Canoe Mold Design <span class="spark spark--inline spark--blue in" style="width:26px;height:26px"><svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 0 C14 7 16 12 21 14 C16 16 14 21 14 28 C14 21 12 16 7 14 C12 12 14 7 14 0 Z"/></svg></span></span>
+    <h1>A Boat Made of Concrete That Floats</h1>
+    <p class="phero__meta">ASCE Concrete Canoe, University of Massachusetts Amherst. Team captain. The real engineering problem: the female mold that casts the hull, designed in SolidWorks and built from plywood and a tarp liner.</p>
+  </div>
+</header>
+
+<div class="wrap" style="padding-top:28px">
+  <ul class="chips">
+    <li class="c-blue">SolidWorks</li>
+    <li class="c-red">Mold fabrication</li>
+    <li class="c-green">Mix design</li>
+    <li class="c-yellow">Team lead</li>
+  </ul>
+</div>
+
+<!-- 3D MODEL, RIGHT UP TOP -->
+<div class="wrap" style="margin-top:6px">
+  <div class="model-frame model-frame--dark model-frame--hero">
+    <canvas id="ribs-canvas"></canvas>
+  </div>
+  <div class="model-cap">
+    <span class="tag">The mold, exported from SolidWorks</span>
+    <span class="tag" style="color:var(--red)">drag / scroll to rotate</span>
+  </div>
+</div>
+
+<!-- PURPOSE -->
+<section class="story">
+  <div class="wrap">
+    <div class="story-head">
+      <span class="story__label">Purpose</span>
+      <h2>ASCE Concrete Canoe Competition.</h2>
+    </div>
+    <div class="story-split">
+      <div class="story__body rise">
+        <ul>
+          <li><b>Objective:</b> Build a canoe out of concrete .</li>
+          <li><b>Old boat:</b> the outgoing canoe came from a male mold, rough and hand-finished after hours of sanding and inconsitent wall thickness</li>
+          <li><b>Goal:</b> Redesign the hull toward a flatter bottom, straighter sides, and lower rocker — trading some turning agility for the straight-line tracking the old hull lacked — and cast it in a female mold.</li>
+        </ul>
+      </div>
+      <div class="gallery">
+        <div class="shot shot--6"><img src="assets/canoe-old.jpg" alt="An earlier season's canoe on the shore, hand-finished surface" loading="lazy"><p class="cap">The previous boat: a male mold, a rougher surface.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IDEATION -->
+<section class="story">
+  <div class="wrap">
+    <div class="story-head">
+      <span class="story__label">Ideation</span>
+      <h2>Female Mold Selection and Design</h2>
+    </div>
+    <div class="story__body rise">
+      <ul>
+        <li><b>Theory:</b> A female mold creates a smooth finish on the outside of the canoe. The mold also provides more control over the shape of the canoe as the concrete has to conform to it's shape while curing.</li>
+        <li><b>Precedent:</b> Other succesful teams at last years competition reported better surface workability from female molds than the male molds</li>
+        <li><b>Design Processes:</b> Model an ideal canoe in CAD. Use that hull as a die to define a mold.</li>
+      </ul>
+    </div>
+    <div class="gallery">
+      <div class="shot shot--6"><span class="n">01</span><img src="assets/canoe-render.jpg" alt="Hull surface modeled in SolidWorks" loading="lazy"><p class="cap">Hull surface, modeled first.</p></div>
+      <div class="shot shot--6"><span class="n">02</span><img src="assets/canoe-mold-render.jpg" alt="Female mold modeled around the hull surface, plywood station ribs in a frame" loading="lazy"><p class="cap">The mold, modeled around it.</p></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- TESTING -->
+<section class="story">
+  <div class="wrap">
+    <div class="story-head">
+      <span class="story__label">Testing</span>
+      <h2>Material Testing</h2>
+    </div>
+    <div class="story-split">
+      <div class="story__body rise">
+        <ul>
+          <li><b>Challenge:</b> Concrete canoes require low density, high strength concrete. Additionally a female mold means the concrete needs to have a very low slump </li>
+          <li><b>Alternatives:</b> Several concrete mixes were tested according to ASTM standards using laboratory equipment </li>
+          <li><b>Innovation:</b> Bone ash was found to improve workability, strength, and decrease weight </li>
+        </ul>
+      </div>
+      <div class="gallery">
+        <div class="shot shot--5"><img src="assets/canoe-cylinder.jpg" alt="A fractured concrete test cylinder from compression testing" loading="lazy"><p class="cap">A mix cylinder, broken to failure.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPROACH -->
+<section class="story">
+  <div class="wrap">
+    <div class="story-head">
+      <span class="story__label">Fabrication</span>
+      <h2>Building the mold.</h2>
+    </div>
+    <div class="story__body rise">
+      <ul>
+        <li><b>Model:</b> the ideal hull in SolidWorks. Then model a mold structure with blank ribs. Subtract the canoe from the ribs.</li>
+        <li><b>Create:</b> cut sheets for each of the ribs with the cross section of the canoe.</li>
+        <li><b>Transfer:</b> the cut sheets onto plywood boards using a scaled projector.</li>
+        <li><b>Cut:</b> the correct profiles into the ribs using a jig saw</li>
+        <li><b>Assemble:</b> the mold according to the plans.</li>
+        <li><b>Line:</b> the mold with a smooth tarp that will hold in the moisture of the concrete and create a smooth finish.</li>
+        <li><b>Cast:</b> the canoe by layering on low slump concrete like clay.</li>
+      </ul>
+    </div>
+    <div class="gallery">
+      <div class="shot shot--6"><span class="n">01</span><img src="assets/canoe-projection.jpg" alt="A projector casting a true-size station profile onto the shop wall" loading="lazy"><p class="cap">Each Rib profile, projected at true size.</p></div>
+      <div class="shot shot--6"><span class="n">02</span><img src="assets/mold5.jpg" alt="Ribs were cut out using a jig saw" loading="lazy"><p class="cap">Ribs were cut out using a jig saw</p></div>
+      <div class="shot shot--6"><span class="n">03</span><img src="assets/canoe-ribs.jpg" alt="Station ribs cut and assembled into the mold frame" loading="lazy"><p class="cap">Fully assembled frame.</p></div>
+      <div class="shot shot--6"><span class="n">04</span><img src="assets/canoe-lined.jpg" alt="The tarp liner stretched over the assembled ribs" loading="lazy"><p class="cap">Liner, ready for the pour.</p></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- IMPLEMENTATION -->
+<section class="story">
+  <div class="wrap">
+    <div class="story-head">
+      <span class="story__label">Results</span>
+      <h2>Success and Lessons.</h2>
+    </div>
+    <div class="story-split">
+      <div class="story__body rise">
+        <ul>
+          <li><b>What went right:</b> The concrete cured into a strong canoe that was able to float with four people in it. The outside of the canoe was very smooth and the shape featured the designs we were hoping for.</li>
+          <li><b>What went wrong:</b> The concrete sagged into the unsupported bays between ribs. Expanding foam was applied to hold up the concrete between ribs, however it did not expand as much as anticipated. Ultimately, the deflection of the liner allowed for concrete to sink around the ribs allowing the indentations to form. Also every liner wrinkle printed into the surface which created cosmetic issues in the final finish.</li>
+          <li><b>Design Reflection:</b> The processes of modeling a canoe in a CAD program to create a guide for construction made it much easier to machine complex designs. However while digital prototpying is a valuable tool, consideration for the physical properties of the the construction toos is also very important. Future molds should be lined with a material that will have minimal or uniform deflection, such as foam.</li>
+        </ul>
+        <p class="learned">Legacy: The concrete canoe team remains a strong group at UMass Amherst competing again in 2026.</p>
+      </div>
+      <div class="gallery">
+        <div class="shot shot--4"><span class="n">01</span><img src="assets/canoe-finished.jpg" alt="The finished canoe, paddled on open water on competition day" loading="lazy"><p class="cap">On the water, competition day.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<nav class="proj-nav wrap">
+  <a href="index.html#portfolio">← All projects</a>
+  <a href="flume.html">Portable Flume →</a>
+</nav>
+
+<!-- ───────────── FOOTER ───────────── -->
+<footer id="contact" class="footer">
+  <div class="wrap">
+    <h2>Get in touch. <span class="spark spark--inline spark--red in" style="width:0.5em;height:0.5em"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 0 C14 7 16 12 21 14 C16 16 14 21 14 28 C14 21 12 16 7 14 C12 12 14 7 14 0 Z"/></svg></span></h2>
+    <ul class="links">
+      <li><a href="mailto:anderbergnico@gmail.com">anderbergnico@gmail.com</a></li>
+      <li><a href="https://github.com/NicoWasHere">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/anderbergnico/" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="assets/Nico_Anderberg_Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a></li>
+    </ul>
+    <p class="footer__fine">Nico Anderberg · Greater Boston, MA</p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/canoe-mold-data.js"></script>
+<script>
+(function(){
+  const canvas = document.getElementById('ribs-canvas');
+  if(!canvas || !window.THREE || !THREE.GLTFLoader) return;
+
+  const scene = new THREE.Scene();
+  const cam = new THREE.PerspectiveCamera(34, 16/9, 0.1, 100);
+  // camDir is only a viewing direction (a fixed 3/4 angle) — the actual
+  // camera distance is solved for below, once the model's real geometry is
+  // known, so it frames tightly with no clipping at any viewport aspect.
+  const camDir = new THREE.Vector3(2.5, 1.35, 3.15).normalize();
+  cam.position.copy(camDir).multiplyScalar(6);
+  cam.lookAt(0,0,0);
+
+  const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+
+  scene.add(new THREE.AmbientLight(0xffffff, 0.55));
+  const key = new THREE.DirectionalLight(0xffffff, 1.0);
+  key.position.set(4, 6, 5);
+  scene.add(key);
+  const fill = new THREE.DirectionalLight(0xffffff, 0.3);
+  fill.position.set(-5, 2, -4);
+  scene.add(fill);
+
+  const root = new THREE.Group();
+  scene.add(root);
+  root.rotation.x = 0.12;
+
+  // Frame background now matches the page (light), so the mesh itself has
+  // to carry all the contrast — darker and less reflective than before.
+  const meshMat = new THREE.MeshStandardMaterial({color:0x2b3138, roughness:0.6, metalness:0.05, flatShading:true});
+  const edgeMat = new THREE.LineBasicMaterial({color:0xE03A21, transparent:true, opacity:.55});
+
+  // For each of the model's 8 world-space bounding-box corners (at its
+  // resting tilt, zero yaw — the pose the page actually loads into), store
+  // how far it sits along the camera's right/up axes AND along the view
+  // axis (camDir). A corner nearer the camera along the view axis needs
+  // more clearance for the same sideways offset than a far one, so a fit
+  // that only measured sideways offset (ignoring depth) let near corners
+  // poke outside the frame. Tracking both per corner solves it exactly,
+  // and works whether the mold is wide, narrow, or (as here) very long
+  // and thin, without a generic bounding-sphere fit wasting most of the
+  // frame on empty space.
+  let cornerVecs = null;
+  const rightVec = new THREE.Vector3(1,0,0).applyQuaternion(cam.quaternion);
+  const upVec = new THREE.Vector3(0,1,0).applyQuaternion(cam.quaternion);
+
+  function fitCamera(){
+    if(!cornerVecs) return;
+    const margin = 1.12;
+    const vFov = THREE.MathUtils.degToRad(cam.fov);
+    const hFov = 2 * Math.atan(Math.tan(vFov/2) * cam.aspect);
+    const tanV = Math.tan(vFov/2), tanH = Math.tan(hFov/2);
+    let dist = 0.1;
+    cornerVecs.forEach(({right, up, forward})=>{
+      dist = Math.max(dist, forward + Math.abs(right)/tanH, forward + Math.abs(up)/tanV);
+    });
+    dist *= margin ;
+    cam.position.copy(camDir).multiplyScalar(dist);
+    cam.near = Math.max(0.01, dist - 6);
+    cam.far = dist + 8;
+    cam.lookAt(0,0,0);
+    cam.updateProjectionMatrix();
+  }
+
+  // Loaded from a base64 data URI (assets/canoe-mold-data.js) rather than a
+  // separate .glb fetch: opening this file directly from disk (file://)
+  // blocks XHR/fetch to sibling files under Chrome's CORS rules, which
+  // silently broke the viewer. A data: URI is exempt from that
+  // restriction, so it loads whether the site is opened from disk or
+  // served over http.
+  new THREE.GLTFLoader().load(window.CANOE_MOLD_GLB_DATA_URI, (gltf)=>{
+    const model = gltf.scene;
+    model.traverse(o=>{
+      if(o.isMesh){
+        o.material = meshMat;
+        o.add(new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry, 30), edgeMat));
+      }
+    });
+    const box = new THREE.Box3().setFromObject(model);
+    const dims = new THREE.Vector3(); box.getSize(dims);
+    const center = new THREE.Vector3(); box.getCenter(center);
+    const targetSpan = 4.6;
+    const modelScale = targetSpan / Math.max(dims.x, dims.y, dims.z);
+    model.scale.setScalar(modelScale);
+    model.position.copy(center).multiplyScalar(-modelScale);
+    root.add(model);
+    root.updateMatrixWorld(true);
+    root.position.y +=0.5
+
+    // Re-measure in WORLD space so the root's fixed tilt is baked in.
+    const worldBox = new THREE.Box3().setFromObject(model);
+    const corners = [
+      [worldBox.min.x, worldBox.min.y, worldBox.min.z], [worldBox.max.x, worldBox.min.y, worldBox.min.z],
+      [worldBox.min.x, worldBox.max.y, worldBox.min.z], [worldBox.max.x, worldBox.max.y, worldBox.min.z],
+      [worldBox.min.x, worldBox.min.y, worldBox.max.z], [worldBox.max.x, worldBox.min.y, worldBox.max.z],
+      [worldBox.min.x, worldBox.max.y, worldBox.max.z], [worldBox.max.x, worldBox.max.y, worldBox.max.z],
+    ];
+    const v = new THREE.Vector3();
+    cornerVecs = corners.map(c=>{
+      v.set(c[0], c[1], c[2]);
+      return { right: v.dot(rightVec), up: v.dot(upVec), forward: v.dot(camDir) };
+    });
+    fitCamera();
+  });
+
+  function size(){
+    const r = canvas.getBoundingClientRect();
+    renderer.setSize(r.width, r.height, false);
+    cam.aspect = r.width/r.height; cam.updateProjectionMatrix();
+    fitCamera();
+  }
+  size(); addEventListener('resize', size);
+
+  let scrollSpin = 0, dragSpin = 0, dragging = false, lastX = 0;
+  addEventListener('scroll', ()=>{
+    const r = canvas.getBoundingClientRect();
+    const p = 1 - (r.top + r.height/2) / innerHeight;
+    scrollSpin = p * Math.PI * 1.6;
+  }, {passive:true});
+
+  canvas.style.cursor = 'grab';
+  canvas.addEventListener('pointerdown', e=>{ dragging=true; lastX=e.clientX; canvas.style.cursor='grabbing'; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener('pointermove', e=>{ if(!dragging) return; dragSpin += (e.clientX-lastX)*0.008; lastX=e.clientX; });
+  addEventListener('pointerup', ()=>{ dragging=false; canvas.style.cursor='grab'; });
+
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let current = 0;
+  (function loop(){
+    const target = scrollSpin + dragSpin;
+    current += (target - current) * (reduced ? 1 : 0.08);
+    root.rotation.y = current;
+    renderer.render(scene, cam);
+    requestAnimationFrame(loop);
+  })();
+})();
+</script>
+</body>
+</html>

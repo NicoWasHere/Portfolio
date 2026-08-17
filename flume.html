@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portable Flume: 1:35 Froude-Scaled Demonstration Flume · Nico Anderberg</title>
+<meta name="description" content="Designing and building a 1:35 froude-scaled hydraulic demonstration flume engineered to fit a Pelican case and run at trade shows.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:ital,wght@0,400..700;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<nav class="nav" aria-label="Sections">
+  <a href="index.html" class="mark">Nico</a>
+  <a href="index.html#portfolio" class="current">Portfolio</a>
+  <a href="index.html#experience">Experience</a>
+  <a href="index.html#contact">Contact</a>
+</nav>
+
+<header class="phero phero--center" style="min-height:44svh">
+  <img src="assets/flume-01-hero.jpg" alt="The assembled flume running water at a Verdantas trade show booth">
+  <div class="phero__inner wrap">
+    <a class="back" href="index.html#portfolio">← Portfolio</a>
+    <span class="phero__num">02 / Portable Flume <span class="spark spark--inline spark--green in" style="width:26px;height:26px"><svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 0 C14 7 16 12 21 14 C16 16 14 21 14 28 C14 21 12 16 7 14 C12 12 14 7 14 0 Z"/></svg></span></span>
+    <h1>A Test Facility Built to Fit a Pelican Case</h1>
+    <p class="phero__meta">Verdantas Flow Labs, formerly Alden Research Laboratory. Summer internship. Concept, CAD, fabrication coordination, assembly.</p>
+  </div>
+</header>
+
+<div class="wrap" style="padding-top:28px">
+  <ul class="chips">
+    <li class="c-blue">SolidWorks</li>
+    <li class="c-red">FDM printing</li>
+    <li class="c-green">Froude scaling</li>
+    <li class="c-yellow">Acrylic fabrication</li>
+  </ul>
+</div>
+
+<!-- 3D MODEL, RIGHT UP TOP -->
+<div class="wrap" style="margin-top:6px">
+  <div class="model-frame model-frame--hero">
+    <canvas id="flume-canvas"></canvas>
+  </div>
+  <div class="model-cap">
+    <span class="tag">The chamber assembly, exported from SolidWorks</span>
+    <span class="tag" style="color:var(--red)">drag / scroll to rotate</span>
+  </div>
+</div>
+
+<!-- PURPOSE -->
+<section class="story">
+  <div class="wrap">
+    <div class="story-head">
+      <span class="story__label">Purpose</span>
+      <h2>A Trade Show Demonstration Flume.</h2>
+    </div>
+    <div class="story-split">
+      <div class="story__body rise">
+        <ul>
+          <li><b>Facility:</b> Verdantas Flow Labs runs a large-scale headloss and wave-testing flume that itself cannot travel.</li>
+          <li><b>Need:</b> marketing needed a physical demonstration piece for trade shows that captured what the lab does without shipping a warehouse.</li>
+          <li><b>Scale:</b> three hard constraints set the size before anything else: fit inside a Pelican case, sit as a centerpiece without crowding the booth, stay large enough that the flow still reads as real. Together they triangulated to <strong>1:35 scale</strong>.</li>
+        </ul>
+      </div>
+      <div class="gallery">
+        <div class="shot shot--6"><img src="assets/flume-01-hero.jpg" alt="The assembled flume running water at a Verdantas trade show booth" loading="lazy"><p class="cap">The finished unit, running at a trade show.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- TESTING -->
+<section class="story">
+  <div class="wrap">
+    <div class="story-head">
+      <span class="story__label">Design Targets</span>
+      <h2>Flow Testing</h2>
+    </div>
+    <div class="story-split">
+      <div class="story__body rise">
+        <ul>
+          <li><b>Target:</b> Froude-scaled, worked out by hand before fabrication, 0.34 ft/s through a 25.7 in² test section, about 27 GPM.</li>
+          <li><b>Specs:</b> working chamber volume 3.0–7.3 gal depending on fill level, dry weight near 16 lb.</li>
+          <li><b>Aesthetics:</b> Represent iconic features of the flow lab facilities while maintaining a visibile, and interactive experiernce.</li>
+        </ul>
+      </div>
+      <div class="gallery">
+        <div class="shot shot--6"><img src="assets/sketc2.jpg" alt="Hand sketch with the flume's target scale, velocity, test area, and volume" loading="lazy"><p class="cap">Target scale and flow, worked out by hand.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONSTRAINTS -->
+<section class="story">
+  <div class="wrap">
+    <div class="story-head">
+      <span class="story__label">Constraints</span>
+      <h2>Portability and Single-Person Operation</h2>
+    </div>
+    <div class="story-split">
+      <div class="story__body rise">
+        <ul>
+          <li><b>Test:</b> every choice traced back to one constraint, what a single person can safely do alone at a trade show.</li>
+          <li><b>Fill/drain:</b> a 7.5-gallon tank is too heavy to carry as one piece, so the chamber fills and drains through a spigot into a collapsible five-gallon bucket.</li>
+          <li><b>Mockup:</b> early concepts were worked out on paper before CAD, a full-size index-card mockup of the chamber, checked for proportion and sightlines.</li>
+        </ul>
+      </div>
+      <div class="gallery">
+        <div class="shot shot--6"><img src="assets/flume-eq-1-paper.jpg" alt="A paper mockup of the flume chamber taped together at a desk" loading="lazy"><p class="cap">Paper mockup, checked before CAD.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DESIGN CHALLENGES -->
+<section class="story">
+  <div class="wrap">
+    <div class="story-head">
+      <span class="story__label">Design Challenges</span>
+      <h2>Turbine Look vs. a Sealed Drive</h2>
+    </div>
+    <div class="story-split">
+      <div class="story__body rise">
+        <ul>
+          <li><b>Signature feature:</b> the full-scale flume runs on twin turbines, its most recognizable feature.</li>
+          <li><b>First concept:</b> scale turbines on a gearbox-driven axle through the back wall, on a stuffing box.</li>
+          <li><b>Killed in review:</b> gears likely to slip under load, a shaft seal sitting directly over the tank, an assembly painful to service in the field, exactly wrong for hardware that has to survive repeated trade-show teardown with no lab support nearby.</li>
+        </ul>
+      </div>
+      <div class="gallery">
+        <div class="shot shot--6"><img src="assets/flume-thruster-concept.gif" alt="Rotating render of the rejected gearbox and twin-turbine drive assembly" loading="lazy"><p class="cap">Rejected: gearbox-driven axle through the back wall.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FABRICATION -->
+<section class="story">
+  <div class="wrap">
+    <div class="story-head">
+      <span class="story__label">Fabrication</span>
+      <h2>Building the Flume.</h2>
+    </div>
+    <div class="story-split">
+      <div class="story__body rise">
+        <ul>
+          <li><b>Second concept:</b> aquarium wave generators, no shaft, seal, or gearbox to fail, solving the maintenance risk completely.</li>
+          <li><b>Sketch:</b> paper mockup, checked for proportion by hand.</li>
+          <li><b>Dimension:</b> chamber, drive, and target flow worked out by hand before modeling.</li>
+          <li><b>Model:</b> SolidWorks assembly built from the dimensioned sketch, with a full drawing sheet for the shop.</li>
+          <li><b>Cut:</b> acrylic chamber panels cut and bonded by shop technicians from the drawing sheet.</li>
+          <li><b>Print:</b> turning vanes, structures, and mounting brackets produced by FDM.</li>
+          <li><b>Assemble:</b> chamber, drive, and printed parts built into the finished unit. Ridges along the walls hold swappable panels and trash-rack screens, retained by the flow itself.</li>
+        </ul>
+      </div>
+      <div class="gallery">
+        <div class="shot shot--6"><span class="n">02</span><img src="assets/flume-drawing-sheet.jpg" alt="SolidWorks general assembly drawing sheet for the flume, with title block" loading="lazy"><p class="cap">General assembly, sent to the shop.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- RESULTS -->
+<section class="story">
+  <div class="wrap">
+    <div class="story-head">
+      <span class="story__label">Results</span>
+      <h2>In Use Since.</h2>
+    </div>
+    <div class="story-split">
+      <div class="story__body rise">
+        <ul>
+          <li><b>Serviceability:</b> screws used deliberately wherever a part was internal, so the floor lifts out for cleaning rather than requiring the unit be cut open.</li>
+          <li><b>In hindsight:</b> a larger pump from the start, concealed by design rather than let turbine looks dictate the propulsion approach.</li>
+          <li><b>Legacy:</b> the unit has been in active use at trade shows since, and was featured in a company LinkedIn post.</li>
+        </ul>
+      </div>
+      <div class="gallery">
+        <div class="shot shot--6"><img src="assets/flume-implementation.jpg" alt="The flume on display at a trade show booth" loading="lazy"><p class="cap">On display, running, trade show.</p></div>
+      </div>
+    </div>
+
+    <details class="footnote">
+      <summary>
+        <img src="assets/flume-footnote-render.jpg" alt="Rendered 3D diagram of Verdantas's full-scale turbine test loop" loading="lazy">
+        <div>
+          <span class="tag">Also produced during this internship</span>
+          <p>A separate set of 3D renders of the lab's full-scale testing facility (pumps, weigh tanks, turbine test loop), for Verdantas's submission to the DOE Hydropower Testing Network. A footnote here since it's visualization of the real facility, not the build above. <span class="footnote__cue footnote__cue-closed">View the renders ↓</span><span class="footnote__cue footnote__cue-open">Hide the renders ↑</span></p>
+        </div>
+      </summary>
+      <div class="footnote__gallery">
+        <div class="shot">
+          <img src="assets/flume-footnote-render.jpg" alt="Rendered 3D diagram of the turbine test loop: pump, flow meters, and turbine" loading="lazy">
+          <p class="cap">Turbine test loop: pump, flow meters, turbine.</p>
+        </div>
+        <div class="shot">
+          <img src="assets/flume-render-supply.jpg" alt="Rendered 3D diagram of the lab's supply penstock, pumps, and weigh tank" loading="lazy">
+          <p class="cap">Supply penstock, pumps, and 50,000 lb weigh tank.</p>
+        </div>
+        <div class="shot">
+          <img src="assets/flume-render-calibration.jpg" alt="Rendered 3D diagram of the lab's calibration sump and weighing tanks" loading="lazy">
+          <p class="cap">Calibration sump and weighing tanks.</p>
+        </div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<nav class="proj-nav wrap">
+  <a href="canoe.html">← Concrete Canoe Mold Design</a>
+  <a href="synus.html">Synus →</a>
+</nav>
+
+<!-- ───────────── FOOTER ───────────── -->
+<footer id="contact" class="footer">
+  <div class="wrap">
+    <h2>Get in touch. <span class="spark spark--inline spark--red in" style="width:0.5em;height:0.5em"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 0 C14 7 16 12 21 14 C16 16 14 21 14 28 C14 21 12 16 7 14 C12 12 14 7 14 0 Z"/></svg></span></h2>
+    <ul class="links">
+      <li><a href="mailto:anderbergnico@gmail.com">anderbergnico@gmail.com</a></li>
+      <li><a href="https://github.com/NicoWasHere">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/anderbergnico/" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="assets/Nico_Anderberg_Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a></li>
+    </ul>
+    <p class="footer__fine">Nico Anderberg · Greater Boston, MA</p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/flume-model-data.js"></script>
+<script>
+(function(){
+  const canvas = document.getElementById('flume-canvas');
+  if(!canvas || !window.THREE || !THREE.GLTFLoader) return;
+
+  const scene = new THREE.Scene();
+  const cam = new THREE.PerspectiveCamera(34, 16/9, 0.1, 100);
+  // the chamber is long and low (roughly 5:1:1), so the viewing angle sits
+  // a little higher and flatter than the canoe mold's to read as a channel
+  // rather than foreshortening into a block.
+  const camDir = new THREE.Vector3(2.3, 1.5, 3.0).normalize();
+  cam.position.copy(camDir).multiplyScalar(6);
+  cam.lookAt(0,0,0);
+
+  const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+
+  scene.add(new THREE.AmbientLight(0xffffff, 0.4));
+  const key = new THREE.DirectionalLight(0xffffff, 1.15);
+  key.position.set(4, 6, 5);
+  scene.add(key);
+  const fill = new THREE.DirectionalLight(0xffffff, 0.22);
+  fill.position.set(-5, 2, -4);
+  scene.add(fill);
+
+  const root = new THREE.Group();
+  scene.add(root);
+  root.rotation.x = 0.12;
+
+  // unlike the canoe mold, this keeps the model's own materials (converted
+  // from the SolidWorks .mtl: light blue acrylic panels, light gray body)
+  // instead of overriding everything to one dark color — just knock the
+  // roughness up a touch so the flat PBR default reads less plasticky, and
+  // still add the same red edge lines as the mold for definition.
+  const edgeMat = new THREE.LineBasicMaterial({color:0xE03A21, transparent:true, opacity:.45});
+
+  // same per-corner exact-fit approach as the canoe mold viewer: measures
+  // each bounding-box corner's offset along the camera's right/up/forward
+  // axes so the frame is tight with no clipping, at any aspect ratio.
+  let cornerVecs = null;
+  const rightVec = new THREE.Vector3(1,0,0).applyQuaternion(cam.quaternion);
+  const upVec = new THREE.Vector3(0,1,0).applyQuaternion(cam.quaternion);
+
+  function fitCamera(){
+    if(!cornerVecs) return;
+    const margin = 1.12;
+    const vFov = THREE.MathUtils.degToRad(cam.fov);
+    const hFov = 2 * Math.atan(Math.tan(vFov/2) * cam.aspect);
+    const tanV = Math.tan(vFov/2), tanH = Math.tan(hFov/2);
+    let dist = 0.1;
+    cornerVecs.forEach(({right, up, forward})=>{
+      dist = Math.max(dist, forward + Math.abs(right)/tanH, forward + Math.abs(up)/tanV);
+    });
+    dist *= margin;
+    cam.position.copy(camDir).multiplyScalar(dist);
+    cam.near = Math.max(0.01, dist - 6);
+    cam.far = dist + 8;
+    cam.lookAt(0,0,0);
+    cam.updateProjectionMatrix();
+  }
+
+  // loaded from a base64 data URI (assets/flume-model-data.js), same reason
+  // as the canoe mold: file:// opens can't XHR/fetch sibling files under
+  // Chrome's CORS rules, a data: URI sidesteps that entirely.
+  new THREE.GLTFLoader().load(window.FLUME_MODEL_GLB_DATA_URI, (gltf)=>{
+    const model = gltf.scene;
+    model.traverse(o=>{
+      if(o.isMesh){
+        if(o.material){
+          // the real chamber is clear acrylic panels, bonded — make the
+          // shell see-through rather than solid gray/blue. side:DoubleSide
+          // is needed since these are thin single-layer panels (no wall
+          // thickness), which would otherwise vanish when their back face
+          // points at the camera. Darkened/tinted below the source .mtl's
+          // pale blue/gray so the chamber reads with more contrast against
+          // the light page background instead of washing out.
+          o.material.color.multiplyScalar(0.32);
+          o.material.roughness = 0.3;
+          o.material.transparent = true;
+          o.material.opacity = 0.72;
+          o.material.side = THREE.DoubleSide;
+        }
+        o.add(new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry, 30), edgeMat));
+      }
+    });
+    const box = new THREE.Box3().setFromObject(model);
+    const dims = new THREE.Vector3(); box.getSize(dims);
+    const center = new THREE.Vector3(); box.getCenter(center);
+    const targetSpan = 4.6;
+    const modelScale = targetSpan / Math.max(dims.x, dims.y, dims.z);
+    model.scale.setScalar(modelScale);
+    model.position.copy(center).multiplyScalar(-modelScale);
+    root.add(model);
+    root.updateMatrixWorld(true);
+
+    const worldBox = new THREE.Box3().setFromObject(model);
+    const corners = [
+      [worldBox.min.x, worldBox.min.y, worldBox.min.z], [worldBox.max.x, worldBox.min.y, worldBox.min.z],
+      [worldBox.min.x, worldBox.max.y, worldBox.min.z], [worldBox.max.x, worldBox.max.y, worldBox.min.z],
+      [worldBox.min.x, worldBox.min.y, worldBox.max.z], [worldBox.max.x, worldBox.min.y, worldBox.max.z],
+      [worldBox.min.x, worldBox.max.y, worldBox.max.z], [worldBox.max.x, worldBox.max.y, worldBox.max.z],
+    ];
+    const v = new THREE.Vector3();
+    cornerVecs = corners.map(c=>{
+      v.set(c[0], c[1], c[2]);
+      return { right: v.dot(rightVec), up: v.dot(upVec), forward: v.dot(camDir) };
+    });
+    fitCamera();
+  });
+
+  function size(){
+    const r = canvas.getBoundingClientRect();
+    renderer.setSize(r.width, r.height, false);
+    cam.aspect = r.width/r.height; cam.updateProjectionMatrix();
+    fitCamera();
+  }
+  size(); addEventListener('resize', size);
+
+  let scrollSpin = 0, dragSpin = 0, dragging = false, lastX = 0;
+  addEventListener('scroll', ()=>{
+    const r = canvas.getBoundingClientRect();
+    const p = 1 - (r.top + r.height/2) / innerHeight;
+    scrollSpin = p * Math.PI * 1.6;
+  }, {passive:true});
+
+  canvas.style.cursor = 'grab';
+  canvas.addEventListener('pointerdown', e=>{ dragging=true; lastX=e.clientX; canvas.style.cursor='grabbing'; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener('pointermove', e=>{ if(!dragging) return; dragSpin += (e.clientX-lastX)*0.008; lastX=e.clientX; });
+  addEventListener('pointerup', ()=>{ dragging=false; canvas.style.cursor='grab'; });
+
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let current = 0;
+  (function loop(){
+    const target = scrollSpin + dragSpin;
+    current += (target - current) * (reduced ? 1 : 0.08);
+    root.rotation.y = current;
+    renderer.render(scene, cam);
+    requestAnimationFrame(loop);
+  })();
+})();
+</script>
+</body>
+</html>
